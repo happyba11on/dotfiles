@@ -101,6 +101,11 @@ output "{{ $output.name }}" {
 {{- if and (hasKey $output "x") (hasKey $output "y") }}
     position x={{ index $output "x" }} y={{ index $output "y" }}
 {{- end }}
+{{- /* hdr: "auto" (fullscreen passthrough) or "on" (always HDR). Needs the HDR niri fork
+       (~/src/niri-hdr); stock niri rejects this node. */}}
+{{- with (index $output "hdr") }}
+    hdr mode="{{ . }}"
+{{- end }}
 }
 
 {{- end }}
